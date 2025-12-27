@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PULSO TECH - Assistência Técnica Especializada em Celulares</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-accent {
+            height: 5px;
+            background: linear-gradient(90deg, #FF6B00, #FF8C00, #FFA500);
+            width: 100%;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            background-color: #FF6B00;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 0 10px rgba(255, 107, 0, 0.5);
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+        }
+        
+        .logo-text h1 span {
+            color: #FF6B00;
+            text-shadow: 0 0 5px rgba(255, 107, 0, 0.3);
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            color: #ddd;
+            margin-top: 2px;
+        }
+        
+        .contact-info {
+            text-align: right;
+        }
+        
+        .contact-info .phone {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #FF8C00;
+        }
+        
+        .contact-info .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .contact-info .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+        
+        main {
+            padding: 40px 0;
+        }
+        
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid #eee;
+        }
+        
+        .hero-content {
+            flex: 1;
+            padding-right: 30px;
+        }
+        
+        .hero-content h2 {
+            font-size: 2.5rem;
+            color: #000;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        
+        .hero-content h2 span {
+            color: #FF6B00;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 25px;
+            max-width: 600px;
+        }
+        
+        .android-planet {
+            flex: 0 0 300px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .android-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+        }
+        
+        .android-robot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 180px;
+            height: 180px;
+            z-index: 2;
+        }
+        
+        .planet {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at 30% 30%, #4a90e2, #1c5fb3);
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(74, 144, 226, 0.5);
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .planet::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            width: 25px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -55%) scale(1.05); }
+        }
+        
+        .android-arm {
+            position: absolute;
+            width: 60px;
+            height: 20px;
+            background-color: #a4c639;
+            border-radius: 10px;
+            z-index: 3;
+        }
+        
+        .arm-left {
+            top: 70px;
+            left: 30px;
+            transform: rotate(-30deg);
+        }
+        
+        .arm-right {
+            top: 70px;
+            right: 30px;
+            transform: rotate(30deg);
+        }
+        
+        .highlight {
+            background-color: #FF6B00;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin: 5px 0;
+        }
+        
+        .quick-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .quick-option {
+            background: linear-gradient(135deg, #fff, #f9f9f9);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #eee;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .quick-option:hover {
+            transform: translateY(-5px);
+            border-color: #FF6B00;
+            box-shadow: 0 8px 15px rgba(255, 107, 0, 0.1);
+        }
+        
+        .quick-option i {
+            font-size: 2.5rem;
+            color: #FF6B00;
+            margin-bottom: 10px;
+        }
+        
+        .quick-option h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: #000;
+        }
+        
+        .quick-option p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .quick-option.active {
+            background: linear-gradient(135deg, #FF6B00, #FF8C00);
+            color: white;
+            border-color: #FF6B00;
+        }
+        
+        .quick-option.active i,
+        .quick-option.active h3,
+        .quick-option.active p {
+            color: white;
+        }
+        
+        .services-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .services-form {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .models-section, .form-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-top: 3px solid #FF6B00;
+        }
+        
+        .section-title {
+            color: #000;
+            border-bottom: 2px solid #FF6B00;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .model-category {
+            margin-bottom: 25px;
+        }
+        
+        .model-category h4 {
+            background: linear-gradient(90deg, rgba(255, 107, 0, 0.1), rgba(255, 140, 0, 0.05));
+            padding: 12px 15px;
+            border-radius: 5px;
+            color: #000;
+            margin-bottom: 10px;
+            border-left: 4px solid #FF6B00;
+            font-weight: 600;
+        }
+        
+        .repair-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .repair-type {
+            background-color: #f8f8f8;
+            padding: 12px 15px;
+            border-radius: 5px;
+            border-left: 3px solid #FF6B00;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .repair-type:hover {
+            background-color: #fff5e6;
+            transform: translateY(-2px);
+        }
+        
+        .repair-type.selected {
+            background-color: #FF6B00;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .repair-type .checkmark {
+            display: none;
+            color: white;
+        }
+        
+        .repair-type.selected .checkmark {
+            display: inline-block;
+        }
+        
+        .repair-type i {
+            color: #FF6B00;
+            margin-right: 5px;
+        }
+        
+        .repair-type.selected i {
+            color: white;
+        }
+        
+        .selected-count {
+            display: inline-block;
+            background-color: #FF6B00;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+        
+        .popular-brands {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .brand-chip {
+            padding: 8px 15px;
+            background-color: #f0f0f0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+        
+        .brand-chip:hover {
+            background-color: #FF6B00;
+            color: white;
+        }
+        
+        .brand-chip.selected {
+            background-color: #FF6B00;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #FF6B00;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        @media (max-width: 576px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #FF6B00, #FF8C00);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(255, 107, 0, 0.2);
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #E55A00, #FF6B00);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 107, 0, 0.3);
+        }
+        
+        footer {
+            background-color: #000;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .footer-accent {
+            height: 3px;
+            background: linear-gradient(90deg, #FF6B00, #FF8C00, #FFA500);
+            width: 100%;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 768px) {
+            .footer-content {
+                flex-direction: column;
+                gap: 25px;
+            }
+        }
+        
+        .business-hours, .address, .contact-footer {
+            text-align: left;
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            color: #FF8C00;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
+        }
+        
+        .footer-section p {
+            margin-bottom: 8px;
+            color: #ccc;
+        }
+        
+        .footer-section i {
+            color: #FF6B00;
+            margin-right: 8px;
+            width: 20px;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+        }
+        
+        .success-message {
+            background-color: #e6ffed;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: none;
+            border-left: 4px solid #25D366;
+        }
+        
+        .brands {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .brand {
+            background-color: #f0f0f0;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .guarantee {
+            background-color: #fff5e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            border-left: 4px solid #FF6B00;
+        }
+        
+        .guarantee h4 {
+            color: #000;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .guarantee h4 i {
+            color: #FF6B00;
+        }
+        
+        .form-auto-fill {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #25D366;
+        }
+        
+        .form-auto-fill h4 {
+            color: #000;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .auto-fill-info {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .selected-problems-summary {
+            background-color: #f0f8ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4a90e2;
+        }
+        
+        .selected-problems-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .selected-problem-tag {
+            background-color: #4a90e2;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .selected-problem-tag .remove {
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .clear-selections {
+            background-color: transparent;
+            color: #FF6B00;
+            border: 1px solid #FF6B00;
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .clear-selections:hover {
+            background-color: #FF6B00;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-accent"></div>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>PULSO <span>TECH</span></h1>
+                    <p>Assistência Técnica Especializada</p>
+                </div>
+            </div>
+            <div class="contact-info">
+                <div class="phone">
+                    <i class="fas fa-phone-alt"></i> (94) 99128-4427
+                </div>
+                <a href="https://wa.me/5594991284427" class="whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Fale no WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section class="hero-section">
+            <div class="hero-content">
+                <h2>Conserto de Celulares para <span>TODO O MUNDO</span></h2>
+                <p>Na <span class="highlight">PULSO TECH</span>, atendemos todos os modelos de celulares com rapidez e qualidade. Trabalhamos com <span class="highlight">peças originais</span> e oferecemos <span class="highlight">90 dias de garantia</span> em todos os serviços.</p>
+                
+                <div class="quick-options">
+                    <div class="quick-option" id="quick-screen">
+                        <i class="fas fa-mobile-screen-button"></i>
+                        <h3>Tela Quebrada</h3>
+                        <p>Troca rápida de tela</p>
+                    </div>
+                    
+                    <div class="quick-option" id="quick-multiple">
+                        <i class="fas fa-list-check"></i>
+                        <h3>Múltiplos Problemas</h3>
+                        <p>Selecione vários reparos</p>
+                    </div>
+                    
+                    <div class="quick-option" id="quick-urgent">
+                        <i class="fas fa-clock"></i>
+                        <h3>Urgência</h3>
+                        <p>Precisa para hoje?</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="android-planet">
+                <div class="android-container">
+                    <!-- Planeta Terra -->
+                    <div class="planet"></div>
+                    
+                    <!-- Boneco Android -->
+                    <div class="android-robot">
+                        <!-- Cabeça -->
+                        <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 60px; background-color: #a4c639; border-radius: 50%;"></div>
+                        <!-- Antenas -->
+                        <div style="position: absolute; top: -15px; left: 35%; width: 8px; height: 25px; background-color: #a4c639; border-radius: 4px;"></div>
+                        <div style="position: absolute; top: -15px; right: 35%; width: 8px; height: 25px; background-color: #a4c639; border-radius: 4px;"></div>
+                        <!-- Olhos -->
+                        <div style="position: absolute; top: 20px; left: 35%; width: 10px; height: 10px; background-color: white; border-radius: 50%;"></div>
+                        <div style="position: absolute; top: 20px; right: 35%; width: 10px; height: 10px; background-color: white; border-radius: 50%;"></div>
+                        <!-- Corpo -->
+                        <div style="position: absolute; top: 60px; left: 50%; transform: translateX(-50%); width: 70px; height: 80px; background-color: #a4c639; border-radius: 10px;"></div>
+                        <!-- Braços (segurando o planeta) -->
+                        <div class="android-arm arm-left"></div>
+                        <div class="android-arm arm-right"></div>
+                        <!-- Pernas -->
+                        <div style="position: absolute; bottom: 0; left: 30px; width: 20px; height: 40px; background-color: #a4c639; border-radius: 10px;"></div>
+                        <div style="position: absolute; bottom: 0; right: 30px; width: 20px; height: 40px; background-color: #a4c639; border-radius: 10px;"></div>
+                    </div>
+                </div>
+                <p style="margin-top: 15px; color: #666; font-weight: 600;">Atendemos todas as marcas e modelos!</p>
+            </div>
+        </section>
+        
+        <div class="services-form">
+            <section class="models-section">
+                <h3 class="section-title">Selecione seus problemas <span class="selected-count" id="selected-count">0</span></h3>
+                
+                <div class="form-auto-fill">
+                    <h4><i class="fas fa-hand-pointer"></i> Selecione Múltiplos Problemas</h4>
+                    <p class="auto-fill-info">Clique em quantos problemas seu aparelho tiver! Você pode selecionar vários.</p>
+                </div>
+                
+                <div class="selected-problems-summary" id="selected-problems-summary" style="display: none;">
+                    <h4><i class="fas fa-list-check"></i> Problemas Selecionados:</h4>
+                    <div class="selected-problems-list" id="selected-problems-list">
+                        <!-- Os problemas selecionados aparecerão aqui -->
+                    </div>
+                    <button class="clear-selections" id="clear-selections">Limpar Seleções</button>
+                </div>
+                
+                <div class="model-category">
+                    <h4>Problemas de Hardware</h4>
+                    <div class="repair-types" id="hardware-problems">
+                        <div class="repair-type" data-problem="Tela quebrada/trincada" data-category="hardware">
+                            <div>
+                                <i class="fas fa-mobile-screen-button"></i> Tela Quebrada
+                            </div>
+                            <span class="checkmark">✓</span>
+                        </div>
+                        <div class="repair-type" data-problem="Bateria não carrega" data-category="hardware">
+                            <div>
+                                <i class="fas fa-battery-quarter"></i> Bateria Ruim
+                            </div>
+                            <span class="checkmark">✓</span>
+                        </div>
+                        <div class="repair-type" data-problem="Não carrega/conector" data-category="hardware">
+                            <div>
+                                <i class="fas fa-plug-circle-bolt"></i> Não Carrega
+                            </div>
+                            <span class="checkmark">✓</span>
+                        </div>
+                        <div class="repair-type" data-problem="Celular molhado" data-category="hardware">
+                            <div>
+                                <i class="fas fa-droplet"></i> Caiu na Água
+                            </div>
+                            <span class="checkmark">✓</span>
+                        </div>
+                        <div class="repair-type" data-problem="Botões não funcionam" data-category="hardware">
+                            <div>
+                                <i class="fas fa-gamepad"></i> Botões com Defeito
+                            </div>
+                            <span class="checkmark">✓</span>
+                        </div>
+                        <div class="repair-type" data-problem="Alto-falante/microfone" data-category="hardware">
+                            <div>
+                                <i class="fas fa-volume-up"></i> Problemas de Áudio
+                            </div>
+                            <span class="checkmark">✓</span>
+                        </div>
+                        <div class="repair-type" data-problem="Câmera não funciona" data-category="hardware">
+                            <div>
+                                <i class="fas fa-camera"></i> Câmera com Defeito
+                            </div>
+                            <span class="checkmark">✓</span>
+                        </div>
+                        <div class="repair-type" data-problem="Conector de fone" data-category="hardware">
+                            <div>
+                                <i class="fas fa-headphones"></i> Conector de Fone
+                            </div>
+                            <span class="checkmark">✓</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="model-category">
+                    <h4>Problemas de Software/Sistema</h4>
+                    <div class="repair-types" id="software-problems">
+                        <div class="repair-type" data-problem="Celular travado/lento" data-category="software">
+                            <div>
+                                <i class="fas fa-hourglass-half"></i> Travando/Lento
+                            </div>
+                            <span class="checkmark">✓</span>
+                        </div>
+                        <div class="repair-type" data-problem="Não liga" data-category="software">
+                            <div>
+                                <i class="fas fa-power-off"></i> Não Liga
+                            </div>
+                            <span class="checkmark">✓</span>
+                        </div>
+                        <div class="repair-type" data-problem="Reiniciando sozinho" data-category="software">
+                            <div>
+                                <i class="fas fa-redo"></i> Reinicia Sozinho
+                            </div>
+                            <span class="checkmark">✓</span>
+                        </div>
+                        <div class="repair-type" data-problem="Esqueci a senha" data-category="software">
+                            <div>
+                                <i class="fas fa-lock"></i> Esqueci Senha
+                            </div>
+                            <span class="checkmark">✓</span>
+                        </div>
+                        <div class="repair-type" data-problem="Problemas de rede" data-category="software">
+                            <div>
+                                <i class="fas fa-signal"></i> Sem Sinal
+                            </div>
+                            <span class="checkmark">✓</span>
+                        </div>
+                        <div class="repair-type" data-problem="Wi-Fi/Bluetooth" data-category="software">
+                            <div>
+                                <i class="fas fa-wifi"></i> Wi-Fi/Bluetooth
+                            </div>
+                            <span class="checkmark">✓</span>
+                        </div>
+                        <div class="repair-type" data-problem="Atualização de sistema" data-category="software">
+                            <div>
+                                <i class="fas fa-download"></i> Atualização
+                            </div>
+                            <span class="checkmark">✓</span>
+                        </div>
+                        <div class="repair-type" data-problem="Restauração de fábrica" data-category="software">
+                            <div>
+                                <i class="fas fa-undo"></i> Formatação
+                            </div>
+                            <span class="checkmark">✓</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="model-category">
+                    <h4>Marcas Mais Populares</h4>
+                    <div class="popular-brands">
+                        <div class="brand-chip" data-brand="Apple">Apple (iPhone)</div>
+                        <div class="brand-chip" data-brand="Samsung">Samsung</div>
+                        <div class="brand-chip" data-brand="Motorola">Motorola</div>
+                        <div class="brand-chip" data-brand="Xiaomi">Xiaomi</div>
+                        <div class="brand-chip" data-brand="LG">LG</div>
+                        <div class="brand-chip" data-brand="Asus">Asus</div>
+                        <div class="brand-chip" data-brand="Nokia">Nokia</div>
+                        <div class="brand-chip" data-brand="Outra">Outra Marca</div>
+                    </div>
+                </div>
+                
+                <div class="guarantee">
+                    <h4><i class="fas fa-shield-alt"></i> Garantia PULSO TECH</h4>
+                    <p>Todos os nossos serviços possuem <strong>90 dias de garantia</strong>. Utilizamos peças de qualidade e fornecemos nota fiscal de todos os serviços realizados.</p>
+                </div>
+            </section>
+            
+            <section class="form-section">
+                <h3 class="section-title">Solicite Seu Orçamento</h3>
+                
+                <div class="form-auto-fill">
+                    <h4><i class="fas fa-robot"></i> Formulário Inteligente</h4>
+                    <p class="auto-fill-info">Selecione os problemas acima e o formulário será preenchido automaticamente.</p>
+                </div>
+                
+                <form id="service-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Nome Completo *</label>
+                            <input type="text" id="name" name="name" required placeholder="Seu nome completo">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefone para Contato *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="(94) 99999-9999">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="brand">Marca do Aparelho *</label>
+                        <select id="brand" name="brand" required>
+                            <option value="">Selecione a marca</option>
+                            <option value="Apple">Apple (iPhone)</option>
+                            <option value="Samsung">Samsung</option>
+                            <option value="Motorola">Motorola</option>
+                            <option value="Xiaomi">Xiaomi</option>
+                            <option value="LG">LG</option>
+                            <option value="Asus">Asus</option>
+                            <option value="Nokia">Nokia</option>
+                            <option value="Outra">Outra Marca</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="model">Modelo do Aparelho *</label>
+                        <input type="text" id="model" name="model" required placeholder="Ex: iPhone 12, Galaxy S21, Moto G9">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="problem">Problemas Selecionados *</label>
+                        <textarea id="problem" name="problem" rows="3" required placeholder="Os problemas selecionados aparecerão aqui..." readonly></textarea>
+                        <small style="color: #666;">Selecione os problemas na seção ao lado</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Detalhes Adicionais</label>
+                        <textarea id="description" name="description" rows="4" placeholder="Descreva com mais detalhes o que aconteceu, há quanto tempo, etc..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="urgency">Urgência do Serviço</label>
+                        <select id="urgency" name="urgency">
+                            <option value="">Normal (até 2 dias)</option>
+                            <option value="URGENTE">Urgente (preciso para hoje)</option>
+                            <option value="RÁPIDO">Rápido (preciso para amanhã)</option>
+                            <option value="SEM PRESSA">Sem pressa (quando possível)</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fab fa-whatsapp"></i> Enviar para WhatsApp
+                    </button>
+                    
+                    <div id="success-message" class="success-message">
+                        <i class="fas fa-check-circle"></i> Informações enviadas com sucesso! Você será redirecionado para o WhatsApp em instantes.
+                    </div>
+                </form>
+                
+                <div class="guarantee" style="margin-top: 25px;">
+                    <h4><i class="fas fa-bolt"></i> Serviço Rápido</h4>
+                    <p>Na maioria dos casos, o conserto é realizado no mesmo dia. Entre em contato e veja a disponibilidade para o seu modelo.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-accent"></div>
+        <div class="container footer-content">
+            <div class="footer-section business-hours">
+                <h3>Horário de Atendimento</h3>
+                <p><i class="fas fa-clock"></i> Segunda a Sexta: 8h às 18h</p>
+                <p><i class="fas fa-clock"></i> Sábado: 8h às 13h</p>
+                <p><i class="fas fa-calendar-alt"></i> Atendemos feriados com agendamento</p>
+            </div>
+            
+            <div class="footer-section contact-footer">
+                <h3>Contato</h3>
+                <p><i class="fas fa-phone-alt"></i> (94) 99128-4427</p>
+                <p><i class="fab fa-whatsapp"></i> WhatsApp: (94) 99128-4427</p>
+                <p><i class="fas fa-map-marker-alt"></i> Atendimento em toda região</p>
+            </div>
+            
+            <div class="footer-section address">
+                <h3>Nossa Garantia</h3>
+                <p><i class="fas fa-shield-alt"></i> 90 dias em todos os reparos</p>
+                <p><i class="fas fa-certificate"></i> Peças de qualidade</p>
+                <p><i class="fas fa-file-invoice"></i> Nota fiscal fornecida</p>
+            </div>
+        </div>
+        
+        <div class="container" style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #333;">
+            <p style="color: #FF8C00; font-weight: 600;">PULSO TECH - Assistência Técnica Especializada em Celulares</p>
+            <p style="color: #aaa; font-size: 0.9rem; margin-top: 5px;">© 2023 PULSO TECH. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    
+    <a href="https://wa.me/5594991284427" class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <script>
+        // Configurações iniciais
+        let selectedProblems = [];
+        let selectedBrand = '';
+        
+        // Elementos do DOM
+        const problemTextarea = document.getElementById('problem');
+        const brandSelect = document.getElementById('brand');
+        const descriptionTextarea = document.getElementById('description');
+        const repairTypes = document.querySelectorAll('.repair-type');
+        const brandChips = document.querySelectorAll('.brand-chip');
+        const quickOptions = document.querySelectorAll('.quick-option');
+        const selectedCount = document.getElementById('selected-count');
+        const selectedProblemsSummary = document.getElementById('selected-problems-summary');
+        const selectedProblemsList = document.getElementById('selected-problems-list');
+        const clearSelectionsBtn = document.getElementById('clear-selections');
+        
+        // Função para atualizar contador
+        function updateSelectedCount() {
+            selectedCount.textContent = selectedProblems.length;
+            
+            // Mostrar/ocultar resumo
+            if (selectedProblems.length > 0) {
+                selectedProblemsSummary.style.display = 'block';
+                updateSelectedProblemsList();
+            } else {
+                selectedProblemsSummary.style.display = 'none';
+            }
+            
+            // Atualizar textarea de problemas
+            updateProblemsTextarea();
+        }
+        
+        // Função para atualizar lista de problemas selecionados
+        function updateSelectedProblemsList() {
+            selectedProblemsList.innerHTML = '';
+            
+            selectedProblems.forEach((problem, index) => {
+                const tag = document.createElement('div');
+                tag.className = 'selected-problem-tag';
+                tag.innerHTML = `
+                    ${problem}
+                    <span class="remove" data-index="${index}">×</span>
+                `;
+                selectedProblemsList.appendChild(tag);
+            });
+            
+            // Adicionar eventos de remoção
+            document.querySelectorAll('.selected-problem-tag .remove').forEach(removeBtn => {
+                removeBtn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    removeProblem(index);
+                });
+            });
+        }
+        
+        // Função para atualizar textarea de problemas
+        function updateProblemsTextarea() {
+            if (selectedProblems.length > 0) {
+                problemTextarea.value = selectedProblems.join(', ');
+            } else {
+                problemTextarea.value = '';
+            }
+        }
+        
+        // Função para adicionar problema
+        function addProblem(problemText) {
+            if (!selectedProblems.includes(problemText)) {
+                selectedProblems.push(problemText);
+                updateSelectedCount();
+            }
+        }
+        
+        // Função para remover problema
+        function removeProblem(index) {
+            selectedProblems.splice(index, 1);
+            
+            // Remover seleção visual
+            repairTypes.forEach(item => {
+                if (item.getAttribute('data-problem') === selectedProblems[index]) {
+                    item.classList.remove('selected');
+                }
+            });
+            
+            updateSelectedCount();
+        }
+        
+        // Função para limpar todas as seleções
+        function clearAllSelections() {
+            selectedProblems = [];
+            repairTypes.forEach(item => item.classList.remove('selected'));
+            updateSelectedCount();
+        }
+        
+        // Função para selecionar/deselecionar um problema
+        function toggleProblem(problemText, element) {
+            const index = selectedProblems.indexOf(problemText);
+            
+            if (index === -1) {
+                // Adicionar problema
+                addProblem(problemText);
+                element.classList.add('selected');
+            } else {
+                // Remover problema
+                selectedProblems.splice(index, 1);
+                element.classList.remove('selected');
+                updateSelectedCount();
+            }
+        }
+        
+        // Função para selecionar uma marca
+        function selectBrand(brandName) {
+            // Remover seleção anterior
+            brandChips.forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            // Adicionar seleção ao item clicado
+            event.target.classList.add('selected');
+            
+            // Atualizar select de marca
+            brandSelect.value = brandName;
+            selectedBrand = brandName;
+        }
+        
+        // Função para configurar opção rápida
+        function setupQuickOption(optionId, action) {
+            const option = document.getElementById(optionId);
+            option.addEventListener('click', function() {
+                // Remover ativo de todas as opções
+                quickOptions.forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Adicionar ativo à opção clicada
+                this.classList.add('active');
+                
+                // Executar ação
+                action();
+            });
+        }
+        
+        // Adicionar eventos aos tipos de reparo
+        repairTypes.forEach(item => {
+            item.addEventListener('click', function() {
+                const problem = this.getAttribute('data-problem');
+                toggleProblem(problem, this);
+            });
+        });
+        
+        // Adicionar eventos aos chips de marca
+        brandChips.forEach(item => {
+            item.addEventListener('click', function() {
+                const brand = this.getAttribute('data-brand');
+                selectBrand(brand);
+            });
+        });
+        
+        // Configurar opções rápidas
+        setupQuickOption('quick-screen', function() {
+            // Selecionar tela quebrada
+            const screenProblem = document.querySelector('[data-problem="Tela quebrada/trincada"]');
+            if (screenProblem) {
+                if (!selectedProblems.includes('Tela quebrada/trincada')) {
+                    toggleProblem('Tela quebrada/trincada', screenProblem);
+                }
+            }
+            
+            // Rolar até o formulário
+            document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        setupQuickOption('quick-multiple', function() {
+            // Selecionar múltiplos problemas comuns
+            const commonProblems = [
+                'Tela quebrada/trincada',
+                'Bateria não carrega',
+                'Não carrega/conector'
+            ];
+            
+            commonProblems.forEach(problemText => {
+                const element = document.querySelector(`[data-problem="${problemText}"]`);
+                if (element && !selectedProblems.includes(problemText)) {
+                    toggleProblem(problemText, element);
+                }
+            });
+            
+            // Adicionar descrição
+            descriptionTextarea.value = 'Meu celular tem vários problemas. A tela está quebrada, a bateria não segura carga e também não está carregando direito.';
+            
+            // Rolar até o formulário
+            document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        setupQuickOption('quick-urgent', function() {
+            // Selecionar urgência
+            document.getElementById('urgency').value = 'URGENTE';
+            
+            // Adicionar descrição
+            descriptionTextarea.value = 'Preciso do conserto URGENTE, para hoje se possível!';
+            
+            // Rolar até o formulário
+            document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Configurar botão de limpar seleções
+        clearSelectionsBtn.addEventListener('click', clearAllSelections);
+        
+        // Formulário WhatsApp
+        document.getElementById('service-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Coletar dados do formulário
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const brand = document.getElementById('brand').value;
+            const model = document.getElementById('model').value;
+            const problems = document.getElementById('problem').value;
+            const description = document.getElementById('description').value;
+            const urgency = document.getElementById('urgency').value;
+            
+            // Validar campos obrigatórios
+            if (!name || !phone || !brand || !model || !problems) {
+                alert('Por favor, preencha todos os campos obrigatórios (*)');
+                return;
+            }
+            
+            if (selectedProblems.length === 0) {
+                alert('Por favor, selecione pelo menos um problema');
+                return;
+            }
+            
+            // Criar mensagem para WhatsApp
+            let message = `*Olá, PULSO TECH!* Gostaria de um orçamento para assistência técnica:\n\n`;
+            message += `*Nome:* ${name}\n`;
+            message += `*Telefone:* ${phone}\n`;
+            message += `*Marca:* ${brand}\n`;
+            message += `*Modelo:* ${model}\n`;
+            message += `*Problemas (${selectedProblems.length}):* ${problems}\n`;
+            
+            if (description) {
+                message += `*Detalhes:* ${description}\n`;
+            }
+            
+            if (urgency) {
+                message += `*Urgência:* ${urgency}\n`;
+            }
+            
+            message += `\n_Esta mensagem foi enviada através do site PULSO TECH_`;
+            
+            // Codificar a mensagem para URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Mostrar mensagem de sucesso
+            const successMsg = document.getElementById('success-message');
+            successMsg.style.display = 'block';
+            successMsg.innerHTML = `<i class="fas fa-check-circle"></i> Informações enviadas com sucesso! Redirecionando para o WhatsApp...`;
+            
+            // Redirecionar para WhatsApp após 1.5 segundos
+            setTimeout(() => {
+                window.open(`https://wa.me/5594991284427?text=${encodedMessage}`, '_blank');
+                
+                // Limpar formulário após 2 segundos
+                setTimeout(() => {
+                    document.getElementById('service-form').reset();
+                    successMsg.style.display = 'none';
+                    clearAllSelections();
+                    
+                    // Limpar seleções visuais
+                    brandChips.forEach(item => item.classList.remove('selected'));
+                    quickOptions.forEach(item => item.classList.remove('active'));
+                }, 2000);
+            }, 1500);
+        });
+        
+        // Formatar número de telefone
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.length > 11) {
+                value = value.substring(0, 11);
+            }
+            
+            if (value.length > 10) {
+                value = value.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+            } else if (value.length > 6) {
+                value = value.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+            } else if (value.length > 2) {
+                value = value.replace(/^(\d{2})(\d{0,5}).*/, '($1) $2');
+            } else if (value.length > 0) {
+                value = value.replace(/^(\d*)/, '($1');
+            }
+            
+            e.target.value = value;
+        });
+        
+        // Sugestões de modelo baseadas na marca
+        brandSelect.addEventListener('change', function() {
+            const modelInput = document.getElementById('model');
+            const brand = this.value;
+            
+            const suggestions = {
+                'Apple': 'Ex: iPhone 12, iPhone 13 Pro, iPhone SE',
+                'Samsung': 'Ex: Galaxy S21, Galaxy A54, Galaxy Z Flip',
+                'Motorola': 'Ex: Moto G9, Edge 30, Razr 40',
+                'Xiaomi': 'Ex: Redmi Note 12, Poco X5, Mi 11',
+                'LG': 'Ex: K62, Velvet, Wing',
+                'Asus': 'Ex: Zenfone 10, ROG Phone 7',
+                'Nokia': 'Ex: G60, X30, 8.3'
+            };
+            
+            if (suggestions[brand]) {
+                modelInput.placeholder = suggestions[brand];
+            } else {
+                modelInput.placeholder = 'Ex: iPhone 12, Galaxy S21, Moto G9';
+            }
+        });
+        
+        // Inicializar contador
+        updateSelectedCount();
+    </script>
+</body>
+</html>
